@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi Lý Thuyết Võ 3 - Kiểm Tra Đáp Án</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #d62828;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --success-color: #2a9d8f;
+            --warning-color: #e76f51;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+            font-size: 24px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 16px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            height: 12px;
+            width: 100%;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: var(--success-color);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .stats {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #555;
+            text-align: center;
+        }
+
+        /* Question Box */
+        .question-box {
+            background-color: #f8f9fa;
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 4px 8px 8px 4px;
+            margin-bottom: 20px;
+        }
+
+        .q-num {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .q-text {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* Input Area */
+        .answer-section {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            box-sizing: border-box;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        /* Result Section */
+        .result-box {
+            display: none;
+            background-color: #fff;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-display {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .score-high { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .score-med { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .score-low { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .compare-grid {
+            display: block;
+        }
+
+        .compare-panel {
+            margin-bottom: 15px;
+        }
+
+        .compare-panel h4 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        .compare-content {
+            background: #fdfdfd;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 15px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .correct-text {
+            background-color: #f4fbf7;
+            border-left: 4px solid var(--success-color);
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-check {
+            background-color: var(--primary-color);
+            color: white;
+            width: 100%;
+        }
+        .btn-check:hover { background-color: #004085; }
+
+        .btn-wrong {
+            background-color: var(--secondary-color);
+            color: white;
+            flex: 1;
+        }
+        .btn-wrong:hover { background-color: #b51d1d; }
+
+        .btn-right {
+            background-color: var(--success-color);
+            color: white;
+            flex: 1;
+        }
+        .btn-right:hover { background-color: #218074; }
+
+        .btn-reset {
+            background-color: #6c757d;
+            color: white;
+            margin-top: 20px;
+            width: 100%;
+            display: none;
+        }
+
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 30px 10px;
+        }
+        .success-screen h3 {
+            color: var(--success-color);
+            font-size: 26px;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Học Lý Thuyết Võ 3 - Tự Gõ Đáp Án</h1>
+    <h2>Hệ thống kiểm tra mức độ trùng khớp chính xác (Câu 31 - 50)</h2>
+
+    <div id="quiz-box">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+        <div class="stats" id="stats-text">Còn lại: 20 câu | Tiến độ: 0%</div>
+
+        <div class="question-box">
+            <div class="q-num" id="q-id">Câu 31</div>
+            <div class="q-text" id="q-text">Đang tải câu hỏi...</div>
+        </div>
+
+        <div class="answer-section" id="input-section">
+            <label for="user-answer">Gõ câu trả lời của bạn vào đây để đối chiếu:</label>
+            <textarea id="user-answer" placeholder="Nhập đầy đủ ý chính hoặc toàn bộ câu trả lời để hệ thống chấm điểm..."></textarea>
+            <button class="btn-check" id="check-btn" onclick="checkAnswer()">Kiểm tra kết quả & Xem đáp án</button>
+        </div>
+
+        <div class="result-box" id="result-box">
+            <div class="score-display" id="score-display">Độ trùng khớp: 0%</div>
+            
+            <div class="compare-grid">
+                <div class="compare-panel">
+                    <h4>Đáp án đúng chính thức trong ảnh:</h4>
+                    <div class="compare-content correct-text" id="official-answer"></div>
+                </div>
+                <div class="compare-panel">
+                    <h4>Bài làm của bạn:</h4>
+                    <div class="compare-content" id="your-answer-display" style="color: #555;"></div>
+                </div>
+            </div>
+
+            <p style="font-size: 13px; color: #666; font-style: italic; margin-top: 15px;">
+                *Hệ thống dựa trên thuật toán so khớp từ vựng (Word-level Levenshtein). Hãy tự đánh giá xem bạn đã đạt yêu cầu chưa nhé!
+            </p>
+
+            <div class="btn-group">
+                <button class="btn-wrong" onclick="markIncorrect()">Chưa thuộc lòng / Học lại câu này</button>
+                <button class="btn-right" onclick="markCorrect()">Đã thuộc lòng câu này ✔</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-box" class="success-screen">
+        <h3>🎉 HOÀN THÀNH XUẤT SẮC! 🎉</h3>
+        <p>Bạn đã hoàn thành việc tự viết và thuộc lòng toàn bộ 20 câu hỏi lý thuyết Võ 3 không sót câu nào!</p>
+        <p>Hãy tiếp tục luyện tập để gõ chính xác nhanh hơn và đạt điểm tuyệt đối khi đi thi.</p>
+    </div>
+    
+    <button class="btn-reset" id="reset-btn" onclick="resetQuiz()">Học lại từ đầu</button>
+</div>
+
+<script>
+    // Dữ liệu gốc trích xuất chính xác 100% từ 3 bức ảnh của bạn
+    const fullData = [
+        {
+            id: 31,
+            q: "Ý nghĩa và giải thích đại cương điều tâm niệm số 5?",
+            a: "Điều tâm niệm số 5: VVĐS tôn trọng các võ phái khác, chỉ dùng võ để tự vệ và bênh vực lẽ phải.\n\nĐiều tâm niệm số 5 nói về ý thức dụng võ của Việt Võ Đạo Sinh (VVĐS), đó là luôn luôn tôn trọng các võ phái khác, chỉ dùng võ để tự vệ và bênh vực lẽ phải."
+        },
+        {
+            id: 32,
+            q: "Tại sao phải tôn trọng các võ phái khác?",
+            a: "Mỗi võ phái đều có cái hay, cái đẹp, cái đặc thù riêng.\n\nĐối với các võ phái khác, chúng ta luôn luôn phải tôn trọng, kết thân, giao tiếp, tạo tình hữu nghị để mọi người có cảm tình và mến phục, phải sống hòa đồng, tránh va chạm, xích mích giữa cá nhân và giữa các võ đường với nhau.\n\nKhi ở một vị thế của võ phái này, chúng ta không nên phê bình, chê trách hoặc dèm pha các võ phái khác. Vì mình có tôn trọng người, thì người mới tôn trọng mình."
+        },
+        {
+            id: 33,
+            q: "Nếu võ phái khác có một cá nhân hư hỏng, VVĐS có quan niệm như thế nào khi phải cảm hóa họ?",
+            a: "Khi gặp phải một phần tử hư hỏng của võ phái khác, VVĐS chỉ coi đó là một việc làm bất đắc dĩ để cảm hóa hướng thiện một cá nhân hư hỏng, chứ không vơ đũa cả nắm có những suy nghĩ không tốt về võ phái của họ."
+        },
+        {
+            id: 34,
+            q: "Ý nghĩa và giải thích đại cương điều tâm niệm số 6?",
+            a: "Điều tâm niệm số 6: VVĐS chuyên cần học tập, rèn luyện tinh thần, trau dồi đạo hạnh.\n\nĐiều tâm niệm số 6 nói về ý hướng học tập và đời sống tinh thần của VVĐS, đó là phải chuyên cần học tập (võ thuật, võ đạo, văn hóa, nghề nghiệp,...) rèn luyện tinh thần và trau dồi đạo hạnh (đạo hạnh: đạo đức và các phẩm chất tốt đẹp ở con người)."
+        },
+        {
+            id: 35,
+            q: "Muốn rèn luyện tinh thần, VVĐS phải làm gì?",
+            a: "Muốn rèn luyện tinh thần, VVĐS phải:\n1. Sống khỏe: Thân thể khỏe mạnh, tư tưởng trong sáng.\n2. Sống đức độ: Luôn luôn bao dung, điều hòa, khắc chế (chế ngự, sửa đổi một cách nghiêm khắc) bản thân và người khác để cùng tiến bộ.\n3. Sống cương trực: Cương quyết và thẳng thắn.\n4. Sống trầm tĩnh: Điềm đạm, bình tĩnh để tránh trường hợp xốc nổi, nóng vội.\n5. Sống tháo vát: Lanh lợi, chủ động, uyển chuyển để có thể ứng phó được với mọi hoàn cảnh, mọi trường hợp bất ngờ."
+        },
+        {
+            id: 36,
+            q: "Đạo hạnh là gì? Tại sao VVĐS phải trau dồi đạo hạnh?",
+            a: "Đạo hạnh là một khái niệm rộng bao gồm đạo đức và các phẩm chất cao đẹp khác của con người. Đạo hạnh được thể hiện qua lời nói, hành động, suy nghĩ và thái độ của con người. Đạo hạnh thường được thể hiện qua những đức tính như: nhân ái, từ bi, trí tuệ, kiên nhẫn, tha thứ, khiêm tốn, sự chân thành, sự tự tin, kiên định và sự bình tĩnh.\n\nVVĐS phải trau dồi đạo hạnh vì đây là căn bản cho mọi đức tính, vô cùng cần thiết cho sự rèn luyện tinh thần, phù hợp với võ thuật và võ đạo, thích ứng với mọi hoàn cảnh."
+        },
+        {
+            id: 37,
+            q: "Ý nghĩa và giải thích đại cương điều tâm niệm số 7?",
+            a: "Điều tâm niệm số 7: VVĐS sống trong sạch, giản dị, trung thực và cao thượng.\n\nĐiều tâm niệm số 7 nói về tâm nguyện sống của VVĐS. Đó là sống trong sạch, giản dị, trung thực và cao thượng."
+        },
+        {
+            id: 38,
+            q: "Quan niệm về đức trong sạch của VVĐS?",
+            a: "Sống trong sạch của Việt Võ Đạo Sinh là giữ gìn bản thân mình cho trong sạch, nhưng không tiêu cực, bưng tai bịt mắt trước mọi xấu xa tội lỗi của xã hội, mà trái lại phải lắng nghe, nhìn thẳng vào sự thật của đời sống để tìm hiểu, giải quyết và chủ động góp phần cải tạo nó theo hướng tốt đẹp."
+        },
+        {
+            id: 39,
+            q: "Nếp sống giản dị của VVĐS như thế nào?",
+            a: "Sống giản dị là không đua đòi, sống phù hợp với hoàn cảnh kinh tế của bản thân và xã hội.\n\nCó điều kiện thì hưởng những tiện nghi tốt đẹp, không có điều kiện thì không than phiền, đòi hỏi, hạch sách, gây phiền toái khó chịu cho mọi người."
+        },
+        {
+            id: 40,
+            q: "Trung thực của VVĐS?",
+            a: "VVĐS sống thủy chung thành thật với mọi người, nhưng VVĐS cũng cần phải tìm hiểu sự gian trá của người để vừa tránh khỏi bị người lừa gạt vừa để tự thắng mình (không nhiễm gian trá, tổn hại đến đạo hạnh). Trong trường hợp cần thiết VVĐS phải chứng tỏ cho đối phương biết rằng thủ đoạn gian trá của họ không thể thành công."
+        },
+        {
+            id: 41,
+            q: "Thế nào là cao thượng? Bất chợt nhường nhịn tha thứ cho người có phải là cao thượng không?",
+            a: "Cao thượng là vượt hẳn lên trên những cái tầm thường, nhỏ nhen về phẩm chất tinh thần, là công phu hàm dưỡng lâu dài.\n\nThái độ bất chợt nhường nhịn tha thứ cho người chỉ là tính khí bốc đồng không định hướng chứ không phải là cao thượng."
+        },
+        {
+            id: 42,
+            q: "Ý nghĩa và giải thích đại cương điều tâm niệm số 8?",
+            a: "Điều tâm niệm số 8: Việt Võ Đạo Sinh kiện toàn một ý chí đanh thép, nỗ lực tự thân cầu tiến.\n\nĐiều tâm niệm số 8 nói về ý chí của Việt Võ Đạo Sinh là phải rèn luyện cho bản thân một ý chí đanh thép, bằng cách luôn luôn tỉnh táo đương đầu with mọi thử thách gian nguy, tự thân tiến bộ."
+        },
+        {
+            id: 43,
+            q: "Muốn kiện toàn ý chí đanh thép VVĐS phải làm như thế nào?",
+            a: "Muốn kiện toàn ý chí đanh thép VVĐS phải:\n1. Nghiên cứu kỹ lưỡng, tìm hiểu cân nhắc các sự kiện đã thu lượm được trước khi quyết định.\n2. Thực hiện cho bằng được quyết định của mình với tất cả năng lực nhiệt tình và cương quyết khi bắt tay vào việc."
+        },
+        {
+            id: 44,
+            q: "Ý nghĩa đại cương điều tâm niệm số 9?",
+            a: "Điều tâm niệm số 9: Việt Võ Đạo Sinh sáng suốt nhận định, bền gan tranh đấu, tháo vát hành động.\n\nĐiều tâm niệm số 9 nói về nếp suy cảm, nghị lực và tính thực tế của VVĐS, đó là phải sáng suốt khi nhận định, bền gan khi tranh đấu và tháo vát khi hành động."
+        },
+        {
+            id: 45,
+            q: "Tại sao cần phải sáng suốt nhận định?",
+            a: "VVĐS cần sáng suốt nhận định để phân biệt phải trái, đúng sai, tốt xấu, tình lý, mặt trái, mặt phải, các khúc mắc của sự việc, nhằm hành xử cho hợp thời, đúng lúc, tránh được hậu quả tai hại."
+        },
+        {
+            id: 46,
+            q: "Thế nào là bền gan tranh đấu?",
+            a: "Bền gan tranh đấu là có một ý chí và nghị lực sung mãn, thất bại không nản lòng, không chịu khuất phục trước sức mạnh, giải quyết các khó khăn một cách bền bỉ dẻo dai."
+        },
+        {
+            id: 47,
+            q: "Thế nào là tháo vát hành động?",
+            a: "Hành động tháo vát là hành động chủ động, thông minh, sáng tạo, thích ứng với mọi hoàn cảnh, hợp tình, hợp lý với mọi trường hợp.\n\nNgười tháo vát hành động là người yêu người, thương người, hợp tác với người, không ỷ lại, dựa dẫm vào người, luôn luôn ứng phó với nghịch cảnh, nhưng không gian trá, kiêu căng, khinh địch, lạc quan hoặc bi quan quá trớn."
+        },
+        {
+            id: 48,
+            q: "Ý nghĩa đại cương điều tâm niệm số 10?",
+            a: "Điều tâm niệm số 10: VVĐS tự tin, tự thắng, khiêm cung, độ lượng, luôn luôn kiểm điểm để tiến bộ.\n\nĐiều tâm niệm số 10 nói về đức sống và tinh thần cầu tiến của Việt Võ Đạo Sinh. Với bản thân, VVĐS phải tự tin, tự thắng, luôn luôn kiểm điểm để tự tiến bộ. Đối với người phải khiêm cung và độ lượng."
+        },
+        {
+            id: 49,
+            q: "Thế nào là tự tin, tự thắng, khiêm cung, độ lượng?",
+            a: "- Tự tin: Tin ở năng lực, phẩm chất đạo đức và ý chí của bản thân, biết phát huy cái tốt đẹp của bản thân để tiến bộ.\n- Tự thắng: Thắng được mình, tự sửa chữa những thói hư, tật xấu, những vị kỷ yếu đuối của bản thân.\n- Khiêm cung: Khiêm nhường và cung kính với người trên hay người cao tuổi hơn mình.\n- Độ lượng: Rộng lượng với người dưới hay người nhỏ tuổi hơn mình."
+        },
+        {
+            id: 50,
+            q: "VVĐS nhìn lại những điều đã qua với thái độ thế nào?",
+            a: "VVĐS nhìn lại sự việc đã qua bằng thái độ luôn luôn tự kiểm điểm những ưu khuyết điểm hầu rút ra các bài học kinh nghiệm để tiến bộ chứ không phải nhìn lại những bước đã qua bằng đôi mắt kiêu ngạo, tự mãn trước thành công hoặc than van trách móc trước thất bại đổ vỡ."
+        }
+    ];
+
+    let currentPool = [...fullData]; 
+    let currentIndex = 0;
+    let masteredCount = 0;
+
+    const qIdEl = document.getElementById('q-id');
+    const qTextEl = document.getElementById('q-text');
+    const userAnsInput = document.getElementById('user-answer');
+    const inputSection = document.getElementById('input-section');
+    const resultBox = document.getElementById('result-box');
+    const officialAnsEl = document.getElementById('official-answer');
+    const yourAnsDisplayEl = document.getElementById('your-answer-display');
+    const scoreDisplayEl = document.getElementById('score-display');
+    
+    const progressEl = document.getElementById('progress');
+    const statsTextEl = document.getElementById('stats-text');
+    const quizBox = document.getElementById('quiz-box');
+    const successBox = document.getElementById('success-box');
+    const resetBtn = document.getElementById('reset-btn');
+
+    // Thuật toán so khớp mức độ tương đồng dựa trên từ vựng (Word-level Levenshtein)
+    function calculateWordSimilarity(str1, str2) {
+        const cleanWords = text => text.toLowerCase()
+            .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?\n]/g, " ")
+            .replace(/\s+/g, ' ')
+            .trim()
+            .split(' ')
+            .filter(w => w !== "");
+
+        const w1 = cleanWords(str1);
+        const w2 = cleanWords(str2);
+
+        const l1 = w1.length;
+        const l2 = w2.length;
+        if (l1 === 0 && l2 === 0) return 100;
+        if (l1 === 0 || l2 === 0) return 0;
+
+        let matrix = Array(l1 + 1).fill(null).map(() => Array(l2 + 1).fill(0));
+        for (let i = 0; i <= l1; i++) matrix[i][0] = i;
+        for (let j = 0; j <= l2; j++) matrix[0][j] = j;
+
+        for (let i = 1; i <= l1; i++) {
+            for (let j = 1; j <= l2; j++) {
+                const cost = w1[i - 1] === w2[j - 1] ? 0 : 1;
+                matrix[i][j] = Math.min(
+                    matrix[i - 1][j] + 1,      // xóa từ
+                    matrix[i][j - 1] + 1,      // thêm từ
+                    matrix[i - 1][j - 1] + cost // đổi từ
+                );
+            }
+        }
+        const distance = matrix[l1][l2];
+        const maxLen = Math.max(l1, l2);
+        return Math.round(((maxLen - distance) / maxLen) * 100);
+    }
+
+    function updateCard() {
+        if (currentPool.length === 0) {
+            quizBox.style.display = 'none';
+            successBox.style.display = 'block';
+            resetBtn.style.display = 'block';
+            progressEl.style.width = '100%';
+            statsTextEl.innerText = `Đã hoàn thành xuất sắc tất cả 20 câu!`;
+            return;
+        }
+
+        if (currentIndex >= currentPool.length) {
+            currentIndex = 0;
+            currentPool.sort(() => Math.random() - 0.5);
+        }
+
+        const currentItem = currentPool[currentIndex];
+        qIdEl.innerText = `Câu ${currentItem.id}`;
+        qTextEl.innerText = currentItem.q;
+        
+        // Reset view về trạng thái nhập bài làm
+        userAnsInput.value = "";
+        inputSection.style.display = 'block';
+        resultBox.style.display = 'none';
+
+        // Cập nhật thanh tiến độ tổng thể
+        const pct = Math.round((masteredCount / fullData.length) * 100);
+        progressEl.style.width = `${pct}%`;
+        statsTextEl.innerText = `Còn lại trong vòng này: ${currentPool.length} câu | Đã thuộc lòng: ${pct}%`;
+    }
+
+    function checkAnswer() {
+        const currentItem = currentPool[currentIndex];
+        const userText = userAnsInput.value.trim();
+        const correctText = currentItem.a;
+
+        if (!userText) {
+            alert("Vui lòng gõ nội dung câu trả lời trước khi kiểm tra!");
+            return;
+        }
+
+        // Tính toán tỷ lệ phần trăm khớp ý
+        const score = calculateWordSimilarity(userText, correctText);
+
+        // Hiển thị kết quả đánh giá bằng màu sắc trực quan
+        scoreDisplayEl.innerText = `Độ chính xác / Khớp từ vựng: ${score}%`;
+        scoreDisplayEl.className = "score-display"; // reset class
+        if (score >= 80) {
+            scoreDisplayEl.classList.add("score-high");
+            scoreDisplayEl.innerText += " - Xuất sắc! Bạn đã thuộc rất kỹ.";
+        } else if (score >= 50) {
+            scoreDisplayEl.classList.add("score-med");
+            scoreDisplayEl.innerText += " - Khá ổn! Xem lại những phần còn thiếu.";
+        } else {
+            scoreDisplayEl.classList.add("score-low");
+            scoreDisplayEl.innerText += " - Chưa đạt! Cần luyện tập thêm câu này.";
+        }
+
+        // Đổ văn bản đối chiếu
+        officialAnsEl.innerText = correctText;
+        yourAnsDisplayEl.innerText = userText;
+
+        // Ẩn bảng nhập, hiện bảng đối chiếu đáp án đúng
+        inputSection.style.display = 'none';
+        resultBox.style.display = 'block';
+    }
+
+    function markCorrect() {
+        masteredCount++;
+        currentPool.splice(currentIndex, 1); 
+        updateCard();
+    }
+
+    function markIncorrect() {
+        currentIndex++; 
+        updateCard();
+    }
+
+    function resetQuiz() {
+        currentPool = [...fullData].sort(() => Math.random() - 0.5);
+        currentIndex = 0;
+        masteredCount = 0;
+        quizBox.style.display = 'block';
+        successBox.style.display = 'none';
+        resetBtn.style.display = 'none';
+        updateCard();
+    }
+
+    // Khởi động xáo trộn câu hỏi ngay từ đầu
+    currentPool.sort(() => Math.random() - 0.5);
+    updateCard();
+</script>
+
+</body>
+</html>
